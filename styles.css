@@ -1,21 +1,41 @@
 /* VestaNabu LLC - company site.
 
-   A family system. The sibling products sit on a near-black canvas tinted
-   toward their own hue, with one vivid accent carrying the headline and the
-   primary action:
+   A family system. Each sibling brand has its own look, lifted here from its
+   own site:
 
      snap2local   canvas #0A1514 (green-black)   accent #25CBB7
-     monaidea     canvas #070A12 (blue-black)    accent #38BDF8 / #845EF4
+     mapstone     canvas #070A12 (blue-black)    gradient #38BDF8 > #6366F1 > #A855F7, Space Grotesk
+     monaidea     pegboard #2B4CC4               tape #D62839 #FFD23F #FFFFFF #000000, Barlow Condensed
 
    VestaNabu is the parent, so it takes the warm end of that system: an ember
    canvas and a luminous terracotta lifted from the brand oxide #B54035, which
    is too dark to read on black. Products stay cool; the house is the hearth.
 
-   The products section is the one place all three accents appear together -
-   each card carries its own product's colour, so the family is visible without
-   making the products look alike.
+   The products section is the one place all the brands appear together. Each
+   card is VestaNabu's frame around that brand's own voice: its accent, its
+   mark, and its headline set the way its own site sets it. The family is
+   visible without making the brands look alike.
 
-   Instrument Sans and the logo artwork come from assets/brand/. */
+   Instrument Sans and the logo artwork come from assets/brand/. The sibling
+   brands' fonts and marks come from their own sites, in assets/family/. */
+
+/* Used only where a card speaks in that brand's voice. Both are OFL fonts,
+   the same files the brands' own sites serve. */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/family/fonts/barlow-condensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("assets/family/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --bg: #120c0b;
@@ -32,6 +52,8 @@
 
   --accent: #e8705a;
   --accent-2: #f0a35e;
+
+  --font: "Instrument Sans", system-ui, -apple-system, sans-serif;
 
   --shell: 1200px;
   --r: 14px;
@@ -63,7 +85,7 @@ body.vn-brand {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -578,16 +600,58 @@ h4 {
 
 /* ---- Products ------------------------------------------------------------ */
 
+/* Each brand's tokens, lifted from its own site. --accent and --accent-2
+   drive the card's band, glow, chips and links. A brand can also paint its
+   own --band and set its headline in its own --voice. */
+.brand-vestanabu {
+  --accent: #e8705a;
+  --accent-2: #f0a35e;
+}
+
+.brand-monaidea {
+  --accent: #ffd23f;
+  --accent-2: #4f6fe8;
+  --board: #2b4cc4;
+  --tape-red: #d62839;
+  --tape-yellow: #ffd23f;
+  --tape-white: #ffffff;
+  --tape-black: #000000;
+  /* Its band is a strip of its own tapes. */
+  --band: linear-gradient(
+    90deg,
+    var(--tape-red) 0 25%,
+    var(--tape-yellow) 25% 50%,
+    var(--tape-white) 50% 75%,
+    var(--board) 75%
+  );
+}
+
+.brand-mapstone {
+  --accent: #38bdf8;
+  --accent-2: #a855f7;
+  --band: linear-gradient(100deg, #38bdf8, #6366f1 45%, #a855f7);
+  --voice: "Space Grotesk", var(--font);
+}
+
+.brand-snap2local {
+  --accent: #25cbb7;
+  --accent-2: #34d399;
+}
+
+/* Wide, pair, wide. The pair stretches to one height so neither card looks
+   unfinished beside the other. */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s6);
-  align-items: start;
 }
 
+/* A size container, so each brand's headline sizes to its own card rather
+   than to the window. */
 .product {
   display: flex;
   flex-direction: column;
+  container-type: inline-size;
 }
 
 /* The product's colour reads as a band inside the card, painted as a
@@ -595,7 +659,7 @@ h4 {
    soft. A bordering pseudo-element could not follow the curve. */
 .product {
   background:
-    linear-gradient(90deg, var(--accent), var(--accent-2)) top left / 100% 6px no-repeat,
+    var(--band, linear-gradient(90deg, var(--accent), var(--accent-2))) top left / 100% 6px no-repeat,
     var(--surface);
   background-origin: padding-box;
   background-clip: padding-box;
@@ -632,18 +696,41 @@ h4 {
 
 .product-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s4);
+  gap: var(--s3) var(--s4);
   margin-bottom: var(--s6);
 }
 
-.num-lg {
-  color: var(--text);
-  font-size: clamp(22px, 2.2vw, 30px);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+/* On a narrow card a long chip drops below the mark whole, rather than
+   breaking inside the pill. */
+.product-top .chip {
+  white-space: nowrap;
+}
+
+/* Each brand's own mark, as its site and browser tab show it. */
+.brand-mark {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--accent) 90%, transparent);
+}
+
+/* The VestaNabu symbol is a shape rather than a tile, so it gets one. */
+.brand-mark-inset {
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.brand-mark-inset img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .product-name {
@@ -651,13 +738,6 @@ h4 {
   font-size: clamp(21px, 2vw, 26px);
   font-weight: 600;
   letter-spacing: -0.02em;
-}
-
-.tagline {
-  margin: 0 0 var(--s4);
-  color: var(--accent);
-  font-size: 17px;
-  font-weight: 500;
 }
 
 .product a {
@@ -670,6 +750,20 @@ h4 {
 
 .product a:hover {
   text-decoration-thickness: 2px;
+}
+
+/* A brand's headline, in its own face and colours. Sized to its card. */
+.statement {
+  margin: var(--s2) 0 var(--s4);
+  font-family: var(--voice, var(--font));
+  font-size: clamp(28px, 8.6cqi, 46px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  background: var(--band, linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Feature card: statement beside its prose. */
@@ -686,96 +780,128 @@ h4 {
   grid-column: 1 / -1;
 }
 
-.statement {
+.feature .statement {
   grid-column: 1;
   max-width: 13ch;
   margin: 0;
   font-size: clamp(30px, 4.2vw, 56px);
-  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.035em;
-  background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .product-side {
   grid-column: 2;
 }
 
-.nested {
-  margin-top: auto;
-  padding: var(--s6);
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--accent);
-  box-shadow: -8px 0 28px -20px color-mix(in srgb, var(--accent) 90%, transparent);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
-  background: var(--surface-2);
-}
-
-.nested-label {
-  margin: 0 0 var(--s2);
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.nested p:last-child {
-  margin-bottom: 0;
-}
-
-/* Two tools now live inside Monaidea, so the nested panel is a short list. */
-.nested-item + .nested-item {
-  margin-top: var(--s4);
-  padding-top: var(--s4);
-  border-top: 1px solid var(--line);
-}
-
-.nested-head {
+/* Monaidea speaks in tape on a pegboard, as its own site does: the board's
+   blue and peg holes, the four tapes in their colours and tilts, and the same
+   "stick" entrance once the card is revealed. */
+.board {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s3);
-  margin-bottom: var(--s2);
+  gap: 0.32em 0.36em;
+  margin: var(--s2) 0 var(--s6);
+  padding: 0.55em 0.5em 0.6em;
+  border-radius: var(--r-sm);
+  background:
+    radial-gradient(circle, rgba(0, 0, 0, 0.34) 2px, transparent 2.6px) 0 0 / 18px 18px,
+    var(--board);
+  box-shadow: 0 22px 44px -28px var(--board);
+  /* Scales with the card, so the tapes fill the board in three rows the same
+     way at every width... */
+  font-size: clamp(22px, 10.6cqi, 72px);
+  line-height: 1;
 }
 
-.nested-head h4 {
-  margin: 0;
+/* ...until the card is wide enough for two rows, which fill it better than
+   three oversized ones. */
+@container (min-width: 760px) {
+  .board {
+    font-size: clamp(48px, 6cqi, 60px);
+  }
 }
 
-.chip-sm {
-  min-height: 24px;
-  padding: 0 var(--s3);
-  font-size: 12px;
+.tape {
+  --tilt: -2deg;
+  display: inline-block;
+  padding: 0.08em 0.28em 0.12em;
+  border-radius: 3px;
+  background: var(--tape-black);
+  color: var(--tape-white);
+  font: 700 1em/1.1 "Barlow Condensed", "Arial Narrow", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  transform: rotate(var(--tilt));
 }
 
-.nested-item > p {
-  margin-bottom: var(--s3);
+.tape:nth-child(4n + 1) {
+  background: var(--tape-red);
 }
 
-/* Admin Kits is a collection rather than a single tool, so the things inside it
-   sit one level deeper than the apps. Another kit is one more row here; another
-   category is one more .nested-item. */
-.kits {
+.tape:nth-child(4n + 2) {
+  --tilt: 1.5deg;
+  --i: 1;
+  background: var(--tape-yellow);
+  color: var(--tape-black);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.tape:nth-child(4n + 3) {
+  --tilt: -1deg;
+  --i: 2;
+  background: var(--tape-white);
+  color: var(--tape-black);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.tape:nth-child(4n + 4) {
+  --tilt: 2deg;
+  --i: 3;
+}
+
+/* Starts once the card has mostly faded in. Without JS there is no reveal,
+   and the tapes are simply up. */
+.js .reveal.is-visible .tape {
+  animation: stick 500ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  animation-delay: calc(320ms + var(--i, 0) * 80ms);
+}
+
+@keyframes stick {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) rotate(-7deg) scale(1.06);
+  }
+}
+
+/* A brand's line-up: its shops, apps or kits, one row each. A new one is one
+   more row. A collection, like Admin Kits, hangs its own line-up off its row,
+   so the hierarchy reads at a glance. */
+.lineup-intro {
+  margin: 0 0 var(--s3);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.lineup {
   display: grid;
   gap: var(--s2);
-  margin: 0 0 var(--s3);
+  margin: 0 0 var(--s6);
   padding: 0;
   list-style: none;
 }
 
-.kits a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+.product .lineup a {
+  display: flex;
   align-items: center;
-  gap: var(--s3);
+  gap: var(--s4);
   padding: var(--s3) var(--s4);
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
-  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
   color: var(--text);
   text-decoration: none;
   transition:
@@ -783,40 +909,55 @@ h4 {
     background 220ms var(--ease);
 }
 
-.kits a::after {
+.product .lineup a::after {
   content: "\2192";
+  flex: none;
+  margin-left: auto;
   color: var(--accent);
   transition: transform 220ms var(--ease);
 }
 
-.kits a:hover {
+.product .lineup a:hover {
   border-color: color-mix(in srgb, var(--accent) 50%, transparent);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
 }
 
-.kits a:hover::after {
+.product .lineup a:hover::after {
   transform: translateX(3px);
 }
 
-.kit-text {
+.lineup-mark {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.lineup-text {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px var(--s3);
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
 }
 
-.kit-name {
-  font-weight: 500;
+.lineup-name {
+  font-weight: 600;
+  line-height: 1.35;
 }
 
-.kit-meta {
+.lineup-meta {
   color: var(--dim);
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.nested-item .chips {
-  margin-bottom: var(--s2);
+/* Hangs from the centre of the parent row's tile. */
+.lineup-sub {
+  margin: var(--s2) 0 0 calc(var(--s4) + 16px);
+  padding-left: var(--s4);
+  border-left: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .arrow-sm {
@@ -1178,14 +1319,21 @@ summary:focus-visible {
 
   .feature .product-top,
   .feature .product-name,
-  .statement,
+  .feature .statement,
   .product-side {
     grid-column: 1;
   }
 
-  .statement {
+  /* Stacked, the feature cards follow the same rhythm and headline size as
+     the others, so all four read as one set. */
+  .feature {
+    row-gap: 0;
+  }
+
+  .feature .statement {
     max-width: 18ch;
     margin-bottom: var(--s6);
+    font-size: clamp(28px, 8.6cqi, 46px);
   }
 
   .principles,
@@ -1241,8 +1389,14 @@ summary:focus-visible {
     font-size: 14px;
   }
 
-  .nested {
-    padding: var(--s4);
+  .product .lineup a {
+    gap: var(--s3);
+    padding: var(--s3);
+  }
+
+  .lineup-sub {
+    margin-left: calc(var(--s3) + 16px);
+    padding-left: var(--s3);
   }
 }
 
@@ -1262,6 +1416,9 @@ summary:focus-visible {
   .btn,
   .site-header,
   .arrow-link,
+  .product .lineup a,
+  .product .lineup a::after,
+  .js .reveal.is-visible .tape,
   details summary::after,
   details[open] > p {
     transition: none;

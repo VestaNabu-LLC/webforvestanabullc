@@ -27,7 +27,7 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/brand/fonts/InstrumentSans-Variable.woff2" crossorigin />
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change. -->
-    <link rel="stylesheet" href="styles.css?v=11" />
+    <link rel="stylesheet" href="styles.css?v=12" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -113,7 +113,7 @@
           <ul class="facts reveal" style="--d: 2">
             <li><span class="fact-value">2026</span><span class="fact-label">Founded</span></li>
             <li><span class="fact-value">Owatonna, MN</span><span class="fact-label">Based in</span></li>
-            <li><span class="fact-value">Three</span><span class="fact-label">Brands and counting</span></li>
+            <li><span class="fact-value">Four</span><span class="fact-label">Brands and counting</span></li>
           </ul>
 
           <ul class="principles">
@@ -144,11 +144,15 @@
             </p>
           </div>
 
-          <!-- Each card carries its product's own accent: the family, visible. -->
+          <!-- Each card is VestaNabu's frame around the brand's own voice: its
+               accent, its mark, and its headline set the way its own site sets
+               it, so a visitor recognises where each link lands. -->
           <div class="product-grid">
-            <article class="card product feature reveal" style="--accent: #e8705a; --accent-2: #f0a35e">
+            <article class="card product feature brand-vestanabu reveal">
               <div class="product-top">
-                <span class="num-lg">01</span>
+                <span class="brand-mark brand-mark-inset">
+                  <img src="assets/brand/logos/svg/symbol-ember.svg" alt="" width="465" height="380" />
+                </span>
                 <span class="chip chip-accent">Coming soon</span>
               </div>
               <h3 class="product-name">VestaNabu</h3>
@@ -168,101 +172,154 @@
               </div>
             </article>
 
-            <article class="card product reveal" style="--accent: #38bdf8; --accent-2: #845ef4">
+            <article class="card product brand-monaidea reveal">
               <div class="product-top">
-                <span class="num-lg">02</span>
-                <span class="chip chip-accent">Software brand</span>
+                <img class="brand-mark" src="assets/family/marks/monaidea.svg" alt="" width="40" height="40" />
+                <span class="chip chip-accent">For small businesses</span>
               </div>
               <h3 class="product-name">Monaidea</h3>
-              <p class="tagline">Small and elegant solutions for niche areas.</p>
-              <p class="dim">
-                Our software brand for focused tools: apps on the Atlassian Marketplace, and workbooks for the
-                admins who run them. Visit
-                <a href="https://monaidea.com" rel="noopener">monaidea.com</a>.
+              <p class="board">
+                <span class="tape">Forms.</span>
+                <span class="tape">Logs.</span>
+                <span class="tape">Calculators.</span>
+                <span class="tape">Checklists.</span>
               </p>
+              <p class="dim">
+                Ready-made paperwork for caf&eacute;s, trades, makers and freelancers. Buy one, print it today. No
+                account needed.
+              </p>
+              <ul class="chips">
+                <li>Sheets to print</li>
+                <li>Spreadsheets</li>
+                <li>Browser tools</li>
+              </ul>
 
-              <div class="nested">
-                <p class="nested-label">Inside Monaidea</p>
-
-                <div class="nested-item">
-                  <div class="nested-head">
-                    <h4>Ledgerstone for Jira</h4>
-                    <span class="chip chip-accent chip-sm">On the Marketplace</span>
-                  </div>
-                  <p class="dim">
-                    See who can see and change what in Jira: permission schemes, shared filters and dashboards, roles,
-                    groups and accounts, with a weekly trend.
-                  </p>
-                  <ul class="chips">
-                    <li>Read-only</li>
-                    <li>Jira Cloud</li>
-                    <li>Free up to 10 users</li>
-                  </ul>
-                  <a class="arrow-link arrow-sm" href="https://ledgerstone.monaidea.com/" rel="noopener">
-                    <span>ledgerstone.monaidea.com</span>
+              <!-- A new shop is one more row. -->
+              <p class="lineup-intro">Each shop keeps the paperwork of one kind of work.</p>
+              <ul class="lineup">
+                <li>
+                  <a href="https://shop-tools.monaidea.com/" rel="noopener">
+                    <span class="lineup-text">
+                      <span class="lineup-name">Shop Tools</span>
+                      <span class="lineup-meta">For bars, caf&eacute;s, food trucks, lawn crews and alteration shops.</span>
+                    </span>
                   </a>
-                </div>
-
-                <div class="nested-item">
-                  <div class="nested-head">
-                    <h4>Flagstone for Confluence</h4>
-                    <span class="chip chip-accent chip-sm">On the Marketplace</span>
-                  </div>
-                  <p class="dim">
-                    Every open task and unresolved comment across your Confluence spaces, in one place: what is overdue,
-                    what is due this week, and which comments are still waiting for an answer.
-                  </p>
-                  <ul class="chips">
-                    <li>Read-only</li>
-                    <li>Confluence</li>
-                    <li>Nothing leaves Atlassian</li>
-                  </ul>
-                  <a class="arrow-link arrow-sm" href="https://flagstone.monaidea.com/" rel="noopener">
-                    <span>flagstone.monaidea.com</span>
+                </li>
+                <li>
+                  <a href="https://tech-desk-tools.monaidea.com/" rel="noopener">
+                    <span class="lineup-text">
+                      <span class="lineup-name">Tech Desk Tools</span>
+                      <span class="lineup-meta">For freelancers and small tech teams.</span>
+                    </span>
                   </a>
-                </div>
+                </li>
+                <li>
+                  <a href="https://maker-tools.monaidea.com/" rel="noopener">
+                    <span class="lineup-text">
+                      <span class="lineup-name">Maker Tools</span>
+                      <span class="lineup-meta">For people who make and sell by hand.</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://client-forms.monaidea.com/" rel="noopener">
+                    <span class="lineup-text">
+                      <span class="lineup-name">Client Forms</span>
+                      <span class="lineup-meta">For pet sitters, cleaners, car detailers and photographers.</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
 
-                <div class="nested-item">
-                  <div class="nested-head">
-                    <h4>Admin Kits</h4>
-                    <span class="chip chip-sm">Workbooks</span>
-                  </div>
-                  <p class="dim">
-                    Practical workbooks for the people who run their team's software: what to check, where to
-                    look, and what to fix first.
-                  </p>
-                  <ul class="kits">
+              <div class="card-foot">
+                <a class="arrow-link arrow-sm" href="https://www.monaidea.com/" rel="noopener">
+                  <span>monaidea.com</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card product brand-mapstone reveal">
+              <div class="product-top">
+                <img class="brand-mark" src="assets/family/marks/mapstone.svg" alt="" width="40" height="40" />
+                <span class="chip chip-accent">On the Atlassian Marketplace</span>
+              </div>
+              <h3 class="product-name">Mapstone Apps</h3>
+              <p class="statement">Apps for<br />Atlassian Cloud.</p>
+              <p class="dim">
+                Small, read-only apps for the people who run Jira and Confluence. They show what is already there and
+                change nothing.
+              </p>
+              <ul class="chips">
+                <li>No data leaves Atlassian</li>
+                <li>Free up to 10 users</li>
+                <li>30-day free trial</li>
+              </ul>
+
+              <!-- A new app is one more row. A collection such as Admin Kits
+                   carries its own line-up, so a new kit is one more row inside
+                   it, and a new collection is one more row like it. -->
+              <ul class="lineup">
+                <li>
+                  <a href="https://mapstoneapps.com/ledgerstone/" rel="noopener">
+                    <img class="lineup-mark" src="assets/family/marks/ledgerstone.svg" alt="" width="32" height="32" />
+                    <span class="lineup-text">
+                      <span class="lineup-name">Ledgerstone for Jira</span>
+                      <span class="lineup-meta">Who can see and change what in your Jira, on one page.</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://mapstoneapps.com/flagstone/" rel="noopener">
+                    <img class="lineup-mark" src="assets/family/marks/flagstone.svg" alt="" width="32" height="32" />
+                    <span class="lineup-text">
+                      <span class="lineup-name">Flagstone for Confluence</span>
+                      <span class="lineup-meta">Every open task and unresolved comment, across every space.</span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://mapstoneapps.com/adminkits/" rel="noopener">
+                    <img class="lineup-mark" src="assets/family/marks/adminkits.svg" alt="" width="32" height="32" />
+                    <span class="lineup-text">
+                      <span class="lineup-name">Admin Kits</span>
+                      <span class="lineup-meta">Practical workbooks for the people who run their team's software.</span>
+                    </span>
+                  </a>
+                  <ul class="lineup lineup-sub">
                     <li>
-                      <a href="https://adminkits.monaidea.com/jira-permission-audit/" rel="noopener">
-                        <span class="kit-text">
-                          <span class="kit-name">Permission Audit Workbook for Jira Cloud</span>
-                          <span class="kit-meta">$19 &middot; PDF and Excel</span>
+                      <a href="https://mapstoneapps.com/adminkits/jira-permission-audit/" rel="noopener">
+                        <span class="lineup-text">
+                          <span class="lineup-name">Permission Audit Workbook for Jira Cloud</span>
+                          <span class="lineup-meta">60 read-only checks, a PDF workbook and an Excel findings log. $19.</span>
                         </span>
                       </a>
                     </li>
                   </ul>
-                  <a class="arrow-link arrow-sm" href="https://adminkits.monaidea.com/" rel="noopener">
-                    <span>adminkits.monaidea.com</span>
-                  </a>
-                </div>
+                </li>
+              </ul>
+
+              <div class="card-foot">
+                <a class="arrow-link arrow-sm" href="https://mapstoneapps.com/" rel="noopener">
+                  <span>mapstoneapps.com</span>
+                </a>
               </div>
             </article>
 
-            <article class="card product reveal" style="--accent: #25cbb7; --accent-2: #34d399">
+            <article class="card product feature brand-snap2local reveal">
               <div class="product-top">
-                <span class="num-lg">03</span>
+                <img class="brand-mark" src="assets/family/marks/snap2local.png" alt="" width="40" height="40" />
                 <span class="chip chip-accent">Local marketplace</span>
               </div>
               <h3 class="product-name">snap2local</h3>
-              <p class="tagline">Buy and sell, right around the corner.</p>
-              <p class="dim">
-                A useful, easy way to buy and sell locally, with neighbors instead of strangers across the country.
-              </p>
-              <ul class="chips">
-                <li>Local</li>
-                <li>Free to browse</li>
-              </ul>
-              <div class="card-foot">
+              <p class="statement">Find it nearby.<br />Sell it in a snap.</p>
+              <div class="product-side">
+                <p class="dim">
+                  A useful, easy way to buy and sell locally, with neighbors instead of strangers across the country.
+                </p>
+                <ul class="chips">
+                  <li>Local</li>
+                  <li>Free to browse</li>
+                </ul>
                 <details>
                   <summary><span>Learn more</span></summary>
                   <p class="dim">
@@ -391,6 +448,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=11" defer></script>
+    <script src="script.js?v=12" defer></script>
   </body>
 </html>
