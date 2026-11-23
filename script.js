@@ -100,6 +100,97 @@
   }
 })();
 
+// Monaidea's shops, kept current from the same feed its own home page reads.
+// The shops written in index.html keep their words; a shop opened since is
+// added, one taken down leaves, and each shows how many tools it has. Without
+// the feed the list stays as written. Its own block, like the others.
+(function monaideaShops() {
+  const list = document.querySelector(".lineup[data-live]");
+  if (!list || !window.fetch) return;
+
+  // Tiles the card shows before the rest fold into one "more" tile.
+  const LIMIT = 6;
+  const ALL_SHOPS = "https://shops.monaidea.com/";
+
+  // Only Monaidea's own https addresses, so a bad entry in the feed can never
+  // send a visitor anywhere else.
+  const isMonaidea = (address) => {
+    try {
+      const url = new URL(address);
+      return url.protocol === "https:" && (url.hostname === "monaidea.com" || url.hostname.endsWith(".monaidea.com"));
+    } catch {
+      return false;
+    }
+  };
+
+  const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const toolsIn = (shop) => (Number.isInteger(shop.products) && shop.products > 0 ? shop.products : 0);
+
+  // A tile shaped like the ones written in index.html. Text only ever goes in
+  // through textContent.
+  const tile = (name, address) => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = address;
+    link.rel = "noopener";
+    const text = document.createElement("span");
+    text.className = "lineup-text";
+    const label = document.createElement("span");
+    label.className = "lineup-name";
+    label.textContent = name;
+    const meta = document.createElement("span");
+    meta.className = "lineup-meta";
+    text.append(label, meta);
+    link.append(text);
+    item.append(link);
+    return item;
+  };
+
+  fetch(list.dataset.live, { credentials: "omit" })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (!data || !Array.isArray(data.shops)) return;
+
+      const seen = new Set();
+      const shops = data.shops.filter((shop) => {
+        if (!shop || typeof shop.name !== "string" || !shop.name.trim() || shop.name.length > 60) return false;
+        if (typeof shop.address !== "string" || !isMonaidea(shop.address)) return false;
+        const address = new URL(shop.address).href;
+        if (seen.has(address)) return false;
+        seen.add(address);
+        return true;
+      });
+      // An empty or broken feed never empties the card.
+      if (!shops.length) return;
+
+      const written = new Map([...list.querySelectorAll("a")].map((a) => [a.href, a.closest("li")]));
+      const items = shops.map((shop) => {
+        const item = written.get(new URL(shop.address).href) || tile(shop.name.trim(), shop.address);
+        const tools = toolsIn(shop);
+        item.querySelector(".lineup-meta").textContent = tools ? count(tools, "tool", "tools") : "";
+        return item;
+      });
+
+      // In the feed's order, which is Monaidea's own. Past the limit, the last
+      // tile stands for the rest.
+      const shown = items.length > LIMIT ? items.slice(0, LIMIT - 1) : items;
+      const rest = items.length - shown.length;
+      if (rest) {
+        const more = tile(count(rest, "more shop", "more shops"), ALL_SHOPS);
+        more.querySelector(".lineup-meta").textContent = "Every shop and what it sells";
+        shown.push(more);
+      }
+      list.replaceChildren(...shown);
+
+      const total = shops.reduce((sum, shop) => sum + toolsIn(shop), 0);
+      const tally = document.querySelector("[data-shop-tally]");
+      if (tally && total) {
+        tally.textContent = `${count(total, "tool", "tools")} in ${count(shops.length, "shop", "shops")} so far.`;
+      }
+    })
+    .catch(() => {});
+})();
+
 // Contact form: sends the form to the Worker and shows the result.
 const WORKER_URL = "https://vestanabu-contact.sebastiancanevari.workers.dev";
 

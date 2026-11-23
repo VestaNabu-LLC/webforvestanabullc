@@ -960,6 +960,71 @@ h4 {
   border-left: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
+/* A line-up that keeps growing goes two to a row, so each new entry costs
+   half a row of height. script.js caps it, folding the rest into one last
+   "more" tile, so the card stays a steady size however many there are. */
+.lineup-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Filled in by script.js from the feed; on its own line, so the count never
+   breaks across the sentence before it. */
+.tally:not(:empty) {
+  display: block;
+  color: var(--dim);
+  font-weight: 400;
+}
+
+/* Two short notes on how a brand's tools are had or run, in the same place
+   on every card. Facts rather than links, so they sit flat on the card with
+   no tint and no arrow. */
+.notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: 0 0 var(--s6);
+  padding: 0;
+  list-style: none;
+}
+
+.notes li {
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+
+.note-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 0 var(--s1);
+  font-weight: 600;
+}
+
+.note-text {
+  margin: 0;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.chip-sm {
+  min-height: 22px;
+  padding: 0 var(--s2);
+  font-size: 11.5px;
+}
+
+/* Too narrow for two side by side: one to a row. */
+@container (max-width: 360px) {
+  .lineup-grid,
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .arrow-sm {
   min-height: 34px;
   font-size: 14px;

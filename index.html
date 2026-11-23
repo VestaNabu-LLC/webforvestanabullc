@@ -27,7 +27,7 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/brand/fonts/InstrumentSans-Variable.woff2" crossorigin />
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change. -->
-    <link rel="stylesheet" href="styles.css?v=12" />
+    <link rel="stylesheet" href="styles.css?v=13" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -185,23 +185,39 @@
                 <span class="tape">Checklists.</span>
               </p>
               <p class="dim">
-                Ready-made paperwork for caf&eacute;s, trades, makers and freelancers. Buy one, print it today. No
-                account needed.
+                Ready-made paperwork for caf&eacute;s, trades, makers and freelancers: sheets to print, spreadsheets
+                and small browser tools.
               </p>
-              <ul class="chips">
-                <li>Sheets to print</li>
-                <li>Spreadsheets</li>
-                <li>Browser tools</li>
+
+              <!-- Two ways to have the tools. When the app opens, its chip
+                   becomes a link to app.monaidea.com. -->
+              <ul class="notes">
+                <li>
+                  <p class="note-name">By email</p>
+                  <p class="note-text">Buy a tool and get a download link. The files are yours to print and keep.</p>
+                </li>
+                <li>
+                  <p class="note-name">Online <span class="chip chip-accent chip-sm">Coming soon</span></p>
+                  <p class="note-text">
+                    Subscribe to use the tools in your browser, with what you type encrypted and kept in your account.
+                  </p>
+                </li>
               </ul>
 
-              <!-- A new shop is one more row. -->
-              <p class="lineup-intro">Each shop keeps the paperwork of one kind of work.</p>
-              <ul class="lineup">
+              <!-- Monaidea keeps opening shops, so this list follows its own feed
+                   (script.js): the shops written here keep their words, a shop
+                   opened since is added, one taken down leaves, and each shows
+                   its tool count. Without the feed it stays as written. -->
+              <p class="lineup-intro">
+                Each shop keeps the paperwork of one kind of work.
+                <span class="tally" data-shop-tally></span>
+              </p>
+              <ul class="lineup lineup-grid" data-live="https://shops.monaidea.com/shops.json">
                 <li>
                   <a href="https://shop-tools.monaidea.com/" rel="noopener">
                     <span class="lineup-text">
                       <span class="lineup-name">Shop Tools</span>
-                      <span class="lineup-meta">For bars, caf&eacute;s, food trucks, lawn crews and alteration shops.</span>
+                      <span class="lineup-meta"></span>
                     </span>
                   </a>
                 </li>
@@ -209,7 +225,7 @@
                   <a href="https://tech-desk-tools.monaidea.com/" rel="noopener">
                     <span class="lineup-text">
                       <span class="lineup-name">Tech Desk Tools</span>
-                      <span class="lineup-meta">For freelancers and small tech teams.</span>
+                      <span class="lineup-meta"></span>
                     </span>
                   </a>
                 </li>
@@ -217,7 +233,7 @@
                   <a href="https://maker-tools.monaidea.com/" rel="noopener">
                     <span class="lineup-text">
                       <span class="lineup-name">Maker Tools</span>
-                      <span class="lineup-meta">For people who make and sell by hand.</span>
+                      <span class="lineup-meta"></span>
                     </span>
                   </a>
                 </li>
@@ -225,7 +241,7 @@
                   <a href="https://client-forms.monaidea.com/" rel="noopener">
                     <span class="lineup-text">
                       <span class="lineup-name">Client Forms</span>
-                      <span class="lineup-meta">For pet sitters, cleaners, car detailers and photographers.</span>
+                      <span class="lineup-meta"></span>
                     </span>
                   </a>
                 </li>
@@ -249,10 +265,20 @@
                 Small, read-only apps for the people who run Jira and Confluence. They show what is already there and
                 change nothing.
               </p>
-              <ul class="chips">
-                <li>No data leaves Atlassian</li>
-                <li>Free up to 10 users</li>
-                <li>30-day free trial</li>
+
+              <!-- Every app is built the same way. Prices stay on mapstoneapps.com,
+                   so this page can't fall behind them. -->
+              <ul class="notes">
+                <li>
+                  <p class="note-name">Nothing leaves Atlassian</p>
+                  <p class="note-text">Each app runs on Atlassian's own cloud, with read access to your site only.</p>
+                </li>
+                <li>
+                  <p class="note-name">Free for small teams</p>
+                  <p class="note-text">
+                    Sites with up to 10 users pay nothing. Larger sites can try each app free for 30 days.
+                  </p>
+                </li>
               </ul>
 
               <!-- A new app is one more row. A collection such as Admin Kits
@@ -448,6 +474,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=12" defer></script>
+    <script src="script.js?v=13" defer></script>
   </body>
 </html>
