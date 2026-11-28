@@ -27,7 +27,7 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/brand/fonts/InstrumentSans-Variable.woff2" crossorigin />
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change. -->
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <link rel="stylesheet" href="styles.css?v=14" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -189,18 +189,20 @@
                 and small browser tools.
               </p>
 
-              <!-- Two ways to have the tools. When the app opens, its chip
-                   becomes a link to app.monaidea.com. -->
+              <!-- Two ways to have the tools: buy one, or subscribe to the app. -->
               <ul class="notes">
                 <li>
                   <p class="note-name">By email</p>
                   <p class="note-text">Buy a tool and get a download link. The files are yours to print and keep.</p>
                 </li>
                 <li>
-                  <p class="note-name">Online <span class="chip chip-accent chip-sm">Coming soon</span></p>
+                  <p class="note-name">Online</p>
                   <p class="note-text">
                     Subscribe to use the tools in your browser, with what you type encrypted and kept in your account.
                   </p>
+                  <a class="arrow-link arrow-sm" href="https://app.monaidea.com/" rel="noopener">
+                    <span>app.monaidea.com</span>
+                  </a>
                 </li>
               </ul>
 
@@ -241,6 +243,14 @@
                   <a href="https://client-forms.monaidea.com/" rel="noopener">
                     <span class="lineup-text">
                       <span class="lineup-name">Client Forms</span>
+                      <span class="lineup-meta"></span>
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://club-tools.monaidea.com/" rel="noopener">
+                    <span class="lineup-text">
+                      <span class="lineup-name">Club Tools</span>
                       <span class="lineup-meta"></span>
                     </span>
                   </a>
@@ -482,6 +492,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=13" defer></script>
+    <script src="script.js?v=14" defer></script>
   </body>
 </html>

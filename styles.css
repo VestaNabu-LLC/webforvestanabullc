@@ -976,8 +976,8 @@ h4 {
 }
 
 /* Two short notes on how a brand's tools are had or run, in the same place
-   on every card. Facts rather than links, so they sit flat on the card with
-   no tint and no arrow. */
+   on every card. Facts first, so they sit flat on the card with no tint; a
+   note ends in a link only when there is somewhere to go. */
 .notes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1011,10 +1011,8 @@ h4 {
   text-wrap: pretty;
 }
 
-.chip-sm {
-  min-height: 22px;
-  padding: 0 var(--s2);
-  font-size: 11.5px;
+.notes .arrow-link {
+  margin-top: var(--s1);
 }
 
 /* Too narrow for two side by side: one to a row. */
