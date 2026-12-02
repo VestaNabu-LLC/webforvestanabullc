@@ -27,7 +27,7 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/brand/fonts/InstrumentSans-Variable.woff2" crossorigin />
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change. -->
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -150,25 +150,36 @@
           <div class="product-grid">
             <article class="card product feature brand-vestanabu reveal">
               <div class="product-top">
-                <span class="brand-mark brand-mark-inset">
-                  <img src="assets/brand/logos/svg/symbol-ember.svg" alt="" width="465" height="380" />
-                </span>
-                <span class="chip chip-accent">Coming soon</span>
+                <img class="brand-mark" src="assets/family/marks/vestanabu.png" alt="" width="40" height="40" />
+                <span class="chip chip-accent">Family photo library</span>
               </div>
               <h3 class="product-name">VestaNabu</h3>
-              <p class="statement">Memories stay.<br />Stories travel.</p>
+              <!-- Set the way its own site sets it: a taped paper note, the lit
+                   window that is its mark, and the line in Cormorant italic. -->
+              <div class="paper">
+                <img src="assets/family/marks/vestanabu-window.webp" alt="" width="240" height="314" />
+                <p class="statement">Memories stay home.<br />Stories travel.</p>
+              </div>
               <div class="product-side">
                 <p class="dim">
-                  Some moments were meant to stay put. Others deserve to be shared. A new home for both is on its way.
+                  A private photo and video library for your family. Share one album with the grandparents and another
+                  with old friends, and each keeps its own comments.
                 </p>
-                <ul class="chips">
-                  <li>Photos</li>
-                  <li>Private by default</li>
+                <ul class="notes">
+                  <li>
+                    <p class="note-name">Finally findable</p>
+                    <p class="note-text">Search in plain words, like "Christmas with grandpa", without knowing the date.</p>
+                  </li>
+                  <li>
+                    <p class="note-name">Paid, so nothing is sold</p>
+                    <p class="note-text">No ads and no data sales. Take every photo back, free, any time.</p>
+                  </li>
                 </ul>
-                <details>
-                  <summary><span>Learn more</span></summary>
-                  <p class="dim">We are keeping the details close for now. Check back soon.</p>
-                </details>
+                <div class="card-foot">
+                  <a class="arrow-link arrow-sm" href="https://www.vestanabu.com/" rel="noopener">
+                    <span>vestanabu.com</span>
+                  </a>
+                </div>
               </div>
             </article>
 
@@ -535,6 +546,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=15" defer></script>
+    <script src="script.js?v=16" defer></script>
   </body>
 </html>

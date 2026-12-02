@@ -7,10 +7,11 @@
      mapstone     canvas #070A12 (blue-black)    gradient #38BDF8 > #6366F1 > #A855F7, Space Grotesk
      monaidea     pegboard #2B4CC4               tape #D62839 #FFD23F #FFFFFF #000000, Barlow Condensed
      pawcrumbs    sun #FFC830                    honey #F59E0B, Nunito Black, its own paw print
+     vestanabu    paper #FFF9F1                  terracotta #BE5944, Cormorant Garamond, its lit window
 
-   VestaNabu is the parent, so it takes the warm end of that system: an ember
-   canvas and a luminous terracotta lifted from the brand oxide #B54035, which
-   is too dark to read on black. Products stay cool; the house is the hearth.
+   VestaNabu LLC is the parent, so the page takes the warm end of that system:
+   an ember canvas and a luminous terracotta lifted from the brand oxide
+   #B54035, which is too dark to read on black. The house is the hearth.
 
    The products section is the one place all the brands appear together. Each
    card is VestaNabu's frame around that brand's own voice: its accent, its
@@ -42,6 +43,15 @@
   font-family: "Nunito";
   src: url("assets/family/fonts/nunito.woff2") format("woff2");
   font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Upright only, as VestaNabu's site serves it; its italic is the browser's. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/family/fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 500 700;
   font-style: normal;
   font-display: swap;
 }
@@ -613,8 +623,15 @@ h4 {
    drive the card's band, glow, chips and links. A brand can also paint its
    own --band and set its headline in its own --voice. */
 .brand-vestanabu {
-  --accent: #e8705a;
-  --accent-2: #f0a35e;
+  --accent: #edae9a;
+  --accent-2: #d2a15b;
+  --paper: #fff9f1;
+  --ink: #17100c;
+  --tape: #edcc95;
+  /* Its band is the dashed edge of its own postage stamp. */
+  --band: repeating-linear-gradient(90deg, #be5944 0 12px, transparent 12px 20px);
+  --voice: "Cormorant Garamond", Georgia, serif;
+  --voice-weight: 500;
 }
 
 .brand-monaidea {
@@ -735,21 +752,6 @@ h4 {
   box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--accent) 90%, transparent);
 }
 
-/* The VestaNabu symbol is a shape rather than a tile, so it gets one. */
-.brand-mark-inset {
-  display: grid;
-  place-items: center;
-  padding: 7px;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-}
-
-.brand-mark-inset img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .product-name {
   margin: 0 0 var(--s2);
   font-size: clamp(21px, 2vw, 26px);
@@ -783,7 +785,7 @@ h4 {
   color: transparent;
 }
 
-/* Feature card: statement beside its prose. */
+/* Feature card: the brand's headline beside its prose. */
 .feature {
   grid-column: 1 / -1;
   display: grid;
@@ -797,16 +799,70 @@ h4 {
   grid-column: 1 / -1;
 }
 
-.feature .statement {
+.feature .paper {
   grid-column: 1;
-  max-width: 13ch;
-  margin: 0;
-  font-size: clamp(30px, 4.2vw, 56px);
-  line-height: 1.02;
+  align-self: center;
 }
 
 .product-side {
   grid-column: 2;
+}
+
+/* VestaNabu speaks on paper, as its own site does: a note held on by a strip
+   of wheat tape and set down slightly crooked, with its lit window beside the
+   line in Cormorant italic, ink on cream. */
+.paper {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  margin: var(--s4) 0 0;
+  padding: var(--s6) var(--s8);
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.9);
+  rotate: -0.6deg;
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 76px;
+  height: 18px;
+  translate: -50% 0;
+  rotate: 2deg;
+  background: color-mix(in srgb, var(--tape) 82%, transparent);
+}
+
+.paper img {
+  flex: none;
+  width: clamp(56px, 9cqi, 104px);
+  height: auto;
+}
+
+/* brand.css turns font synthesis off for the company UI. This line is
+   VestaNabu's own, and its site slants the upright face, so allow it here. */
+.paper .statement {
+  margin: 0;
+  font-size: clamp(30px, 3.9cqi, 48px);
+  font-style: italic;
+  font-synthesis: style;
+  line-height: 1.08;
+  letter-spacing: 0;
+  background: none;
+  color: var(--ink);
+}
+
+/* Too narrow for the window beside the line: centred above it, the way its
+   own home page stands the window over the line. */
+@container (max-width: 420px) {
+  .paper {
+    flex-direction: column;
+    gap: var(--s4);
+    padding: var(--s6) var(--s4);
+    text-align: center;
+  }
 }
 
 /* Monaidea speaks in tape on a pegboard, as its own site does: the board's
@@ -1441,7 +1497,7 @@ summary:focus-visible {
 
   .feature .product-top,
   .feature .product-name,
-  .feature .statement,
+  .feature .paper,
   .product-side {
     grid-column: 1;
   }
@@ -1452,10 +1508,12 @@ summary:focus-visible {
     row-gap: 0;
   }
 
-  .feature .statement {
-    max-width: 18ch;
+  .feature .paper {
     margin-bottom: var(--s6);
-    font-size: clamp(28px, 8.6cqi, 46px);
+  }
+
+  .paper .statement {
+    font-size: clamp(24px, 8.6cqi, 46px);
   }
 
   .principles,
