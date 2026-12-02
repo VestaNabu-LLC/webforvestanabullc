@@ -27,7 +27,7 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/brand/fonts/InstrumentSans-Variable.woff2" crossorigin />
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change. -->
-    <link rel="stylesheet" href="styles.css?v=14" />
+    <link rel="stylesheet" href="styles.css?v=15" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -113,7 +113,7 @@
           <ul class="facts reveal" style="--d: 2">
             <li><span class="fact-value">2026</span><span class="fact-label">Founded</span></li>
             <li><span class="fact-value">Owatonna, MN</span><span class="fact-label">Based in</span></li>
-            <li><span class="fact-value">Four</span><span class="fact-label">Brands and counting</span></li>
+            <li><span class="fact-value">Five</span><span class="fact-label">Brands and counting</span></li>
           </ul>
 
           <ul class="principles">
@@ -341,35 +341,78 @@
               </div>
             </article>
 
-            <article class="card product feature brand-snap2local reveal">
+            <article class="card product brand-snap2local reveal">
               <div class="product-top">
                 <img class="brand-mark" src="assets/family/marks/snap2local.png" alt="" width="40" height="40" />
                 <span class="chip chip-accent">Local marketplace</span>
               </div>
               <h3 class="product-name">snap2local</h3>
               <p class="statement">Find it nearby.<br />Sell it in a snap.</p>
-              <div class="product-side">
-                <p class="dim">
-                  A useful, easy way to buy and sell locally, with neighbors instead of strangers across the country.
-                </p>
-                <ul class="notes">
-                  <li>
-                    <p class="note-name">Free to use</p>
-                    <p class="note-text">Browse, list and message buyers for free, with no fees on a sale.</p>
-                  </li>
-                  <li>
-                    <p class="note-name">Storefronts</p>
-                    <p class="note-text">
-                      A subscription gives local stores and frequent sellers their own storefront, plus extras.
-                    </p>
-                  </li>
-                </ul>
-                <details>
-                  <summary><span>Learn more</span></summary>
-                  <p class="dim">
-                    Take a look at <a href="https://snap2local.com" rel="noopener">snap2local.com</a>.
+              <p class="dim">
+                A useful, easy way to buy and sell locally, with neighbors instead of strangers across the country.
+              </p>
+              <ul class="notes">
+                <li>
+                  <p class="note-name">Free to use</p>
+                  <p class="note-text">Browse, list and message buyers for free, with no fees on a sale.</p>
+                </li>
+                <li>
+                  <p class="note-name">Storefronts</p>
+                  <p class="note-text">
+                    A subscription gives local stores and frequent sellers their own storefront, plus extras.
                   </p>
-                </details>
+                </li>
+              </ul>
+
+              <div class="card-foot">
+                <a class="arrow-link arrow-sm" href="https://snap2local.com/" rel="noopener">
+                  <span>snap2local.com</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card product brand-pawcrumbs reveal">
+              <div class="product-top">
+                <img class="brand-mark" src="assets/family/marks/pawcrumbs.svg" alt="" width="40" height="40" />
+                <span class="chip chip-accent">Lost pet alerts</span>
+              </div>
+              <h3 class="product-name">PawCrumbs</h3>
+              <p class="statement">Seen my pet?</p>
+
+              <!-- The name is the idea: sightings left like crumbs, one after
+                   another, until a pet is home. Faint where the trail began,
+                   brightest at the latest. -->
+              <div class="trail" aria-hidden="true">
+                <span style="--i: 0"></span>
+                <span style="--i: 1"></span>
+                <span style="--i: 2"></span>
+                <span style="--i: 3"></span>
+                <span style="--i: 4"></span>
+                <span style="--i: 5"></span>
+                <span style="--i: 6"></span>
+                <span style="--i: 7"></span>
+                <span style="--i: 8"></span>
+              </div>
+
+              <p class="dim">
+                Post a lost or found pet and everyone nearby gets an alert. Neighbors mark sightings on a map until
+                it's home.
+              </p>
+              <ul class="notes">
+                <li>
+                  <p class="note-name">No fees</p>
+                  <p class="note-text">Posting a pet and getting alerts are free. Donations and ads keep it running.</p>
+                </li>
+                <li>
+                  <p class="note-name">Numbers stay private</p>
+                  <p class="note-text">Whoever finds a pet chats with its owner in the app. Phone numbers are never shown.</p>
+                </li>
+              </ul>
+
+              <div class="card-foot">
+                <a class="arrow-link arrow-sm" href="https://www.pawcrumbs.com/" rel="noopener">
+                  <span>pawcrumbs.com</span>
+                </a>
               </div>
             </article>
           </div>
@@ -492,6 +535,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=14" defer></script>
+    <script src="script.js?v=15" defer></script>
   </body>
 </html>

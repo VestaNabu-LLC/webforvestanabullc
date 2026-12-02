@@ -6,6 +6,7 @@
      snap2local   canvas #0A1514 (green-black)   accent #25CBB7
      mapstone     canvas #070A12 (blue-black)    gradient #38BDF8 > #6366F1 > #A855F7, Space Grotesk
      monaidea     pegboard #2B4CC4               tape #D62839 #FFD23F #FFFFFF #000000, Barlow Condensed
+     pawcrumbs    sun #FFC830                    honey #F59E0B, Nunito Black, its own paw print
 
    VestaNabu is the parent, so it takes the warm end of that system: an ember
    canvas and a luminous terracotta lifted from the brand oxide #B54035, which
@@ -19,7 +20,7 @@
    Instrument Sans and the logo artwork come from assets/brand/. The sibling
    brands' fonts and marks come from their own sites, in assets/family/. */
 
-/* Used only where a card speaks in that brand's voice. Both are OFL fonts,
+/* Used only where a card speaks in that brand's voice. All are OFL fonts,
    the same files the brands' own sites serve. */
 @font-face {
   font-family: "Barlow Condensed";
@@ -33,6 +34,14 @@
   font-family: "Space Grotesk";
   src: url("assets/family/fonts/space-grotesk.woff2") format("woff2");
   font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("assets/family/fonts/nunito.woff2") format("woff2");
+  font-weight: 200 1000;
   font-style: normal;
   font-display: swap;
 }
@@ -638,8 +647,16 @@ h4 {
   --accent-2: #34d399;
 }
 
-/* Wide, pair, wide. The pair stretches to one height so neither card looks
-   unfinished beside the other. */
+.brand-pawcrumbs {
+  --accent: #ffc830;
+  --accent-2: #f59e0b;
+  --voice: "Nunito", var(--font);
+  --voice-weight: 900;
+}
+
+/* One wide card, then pairs: the tools for work side by side, and the apps
+   for neighbors side by side. Each pair stretches to one height so neither
+   card looks unfinished beside the other. */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -757,7 +774,7 @@ h4 {
   margin: var(--s2) 0 var(--s4);
   font-family: var(--voice, var(--font));
   font-size: clamp(28px, 8.6cqi, 46px);
-  font-weight: 600;
+  font-weight: var(--voice-weight, 600);
   line-height: 1.04;
   letter-spacing: -0.035em;
   background: var(--band, linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%));
@@ -874,6 +891,48 @@ h4 {
   from {
     opacity: 0;
     transform: translateY(-18px) rotate(-7deg) scale(1.06);
+  }
+}
+
+/* PawCrumbs walks a trail of its own paw print, left foot and right, heading
+   for home: the oldest print faint, the latest bright. Once the card is
+   revealed the prints press in one after another, as sightings do. */
+.trail {
+  /* Nine prints and their strides fill most of a paired card's width. */
+  --paw: clamp(12px, 4.6cqi, 26px);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--paw) * 1.25);
+  height: calc(var(--paw) * 2.4);
+  margin: 0 0 var(--s4);
+}
+
+.trail span {
+  flex: none;
+  width: var(--paw);
+  height: var(--paw);
+  background: var(--accent);
+  -webkit-mask: url("assets/family/marks/pawcrumbs-paw.svg") center / contain no-repeat;
+  mask: url("assets/family/marks/pawcrumbs-paw.svg") center / contain no-repeat;
+  opacity: calc(0.2 + var(--i, 0) * 0.1);
+  rotate: 98deg;
+  translate: 0 calc(var(--paw) * -0.45);
+}
+
+.trail span:nth-child(even) {
+  rotate: 82deg;
+  translate: 0 calc(var(--paw) * 0.45);
+}
+
+.js .reveal.is-visible .trail span {
+  animation: press 380ms var(--ease) both;
+  animation-delay: calc(320ms + var(--i, 0) * 90ms);
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    scale: 0.4;
   }
 }
 
@@ -1387,8 +1446,8 @@ summary:focus-visible {
     grid-column: 1;
   }
 
-  /* Stacked, the feature cards follow the same rhythm and headline size as
-     the others, so all four read as one set. */
+  /* Stacked, the feature card follows the same rhythm and headline size as
+     the others, so they all read as one set. */
   .feature {
     row-gap: 0;
   }
@@ -1482,6 +1541,7 @@ summary:focus-visible {
   .product .lineup a,
   .product .lineup a::after,
   .js .reveal.is-visible .tape,
+  .js .reveal.is-visible .trail span,
   details summary::after,
   details[open] > p {
     transition: none;
