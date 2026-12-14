@@ -1415,6 +1415,11 @@ details[open] > p {
 }
 
 .footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s6);
   padding-block: var(--s6);
   border-top: 1px solid var(--line);
 }
@@ -1423,6 +1428,179 @@ details[open] > p {
   margin: 0;
   color: var(--dim-2);
   font-size: 14px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s6);
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--dim);
+  font-size: 14px;
+  transition: color 150ms var(--ease);
+}
+
+.footer-links a:hover,
+.footer-links a[aria-current="page"] {
+  color: var(--text);
+}
+
+/* ---- Policy pages -------------------------------------------------------- */
+
+/* The SMS, privacy and terms pages: one column at reading length under the
+   same header and footer, written for the people who check them as much as
+   for the people they protect. */
+.doc {
+  padding-block: clamp(40px, 6vw, 80px) clamp(56px, 8vw, 112px);
+}
+
+.doc-head,
+.doc-body {
+  max-width: 40rem;
+}
+
+.doc-head {
+  margin-bottom: var(--s12);
+}
+
+.doc-head .title {
+  margin-bottom: var(--s4);
+}
+
+.doc-updated {
+  margin: var(--s4) 0 0;
+  color: var(--dim-2);
+  font-size: 14px;
+}
+
+/* The three policies, side by side, so a reader can move between them. */
+.doc-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.doc-nav a:hover {
+  background: rgba(245, 241, 233, 0.06);
+}
+
+.doc-nav a[aria-current="page"] {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Every disclosure a carrier looks for, in one place before the detail. */
+.doc-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s3) var(--s8);
+  margin: 0 0 var(--s12);
+}
+
+.doc-facts dt {
+  color: var(--dim);
+  font-size: 15px;
+}
+
+.doc-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.doc-body h2 {
+  margin: var(--s12) 0 var(--s3);
+  font-size: clamp(22px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.doc-body h2:first-child {
+  margin-top: 0;
+}
+
+.doc-body p,
+.doc-body li {
+  color: var(--dim);
+}
+
+.doc-body ul,
+.doc-body ol {
+  margin: 0 0 var(--s4);
+  padding-left: 1.3em;
+}
+
+.doc-body li {
+  margin-bottom: var(--s2);
+  padding-left: var(--s1);
+}
+
+.doc-body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.doc-body a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.doc-body a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Words shown to people exactly as they appear elsewhere. */
+.doc-quote {
+  margin: 0 0 var(--s6);
+  padding: var(--s4) var(--s6);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.doc-quote p {
+  margin: 0;
+  color: var(--text);
+}
+
+@media (max-width: 560px) {
+  .doc-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .doc-facts dd {
+    margin-bottom: var(--s4);
+  }
+
+  .doc-facts dd:last-child {
+    margin-bottom: 0;
+  }
 }
 
 /* ---- Focus --------------------------------------------------------------- */
