@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change,
          and the styles.css version in sms.html, privacy.html and terms.html. -->
-    <link rel="stylesheet" href="styles.css?v=17" />
+    <link rel="stylesheet" href="styles.css?v=18" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -114,7 +114,7 @@
           <ul class="facts reveal" style="--d: 2">
             <li><span class="fact-value">2026</span><span class="fact-label">Founded</span></li>
             <li><span class="fact-value">Owatonna, MN</span><span class="fact-label">Based in</span></li>
-            <li><span class="fact-value">Five</span><span class="fact-label">Brands and counting</span></li>
+            <li><span class="fact-value">Six</span><span class="fact-label">Brands and counting</span></li>
           </ul>
 
           <ul class="principles">
@@ -149,36 +149,88 @@
                accent, its mark, and its headline set the way its own site sets
                it, so a visitor recognises where each link lands. -->
           <div class="product-grid">
-            <article class="card product feature brand-vestanabu reveal">
+            <article class="card product feature brand-checkometer reveal">
               <div class="product-top">
-                <img class="brand-mark" src="assets/family/marks/vestanabu.png" alt="" width="40" height="40" />
-                <span class="chip chip-accent">Family photo library</span>
+                <img class="brand-mark" src="assets/family/marks/checkometer.svg" alt="" width="40" height="40" />
+                <span class="chip chip-accent">Public record checks</span>
               </div>
-              <h3 class="product-name">VestaNabu</h3>
-              <!-- Set the way its own site sets it: a taped paper note, the lit
-                   window that is its mark, and the line in Cormorant italic. -->
-              <div class="paper">
-                <img src="assets/family/marks/vestanabu-window.webp" alt="" width="240" height="314" />
-                <p class="statement">Memories stay home.<br />Stories travel.</p>
+              <h3 class="product-name">Checkometer</h3>
+              <!-- Set the way its own home page sets it: on its navy, its dial
+                   beside the line in Source Serif, over its search. The search
+                   is the real one, so a visitor can run a check from here. -->
+              <div class="check">
+                <div class="check-head">
+                  <svg class="dial" viewBox="0 0 48 48" width="48" height="30" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <path class="dial-track" d="M6 34 A18 18 0 0 1 42 34" />
+                    <path class="dial-arc" d="M6 34 A18 18 0 0 1 37.79 22.43" pathLength="1" />
+                    <g class="dial-needle">
+                      <line x1="24" y1="34" x2="35.49" y2="24.36" />
+                      <circle cx="24" cy="34" r="3.6" />
+                    </g>
+                  </svg>
+                  <p class="statement">Check before<br />you trust.</p>
+                </div>
+                <form class="check-search" action="https://checkometer.com/contractors/california/search" method="get" role="search">
+                  <label class="visually-hidden" for="checkometer-q">Contractor name or license number</label>
+                  <input
+                    id="checkometer-q"
+                    name="q"
+                    type="search"
+                    required
+                    minlength="2"
+                    maxlength="80"
+                    placeholder="Name or license #"
+                    autocomplete="off"
+                    enterkeyhint="search"
+                    aria-describedby="checkometer-hint"
+                  />
+                  <button type="submit">Check now</button>
+                </form>
+                <p class="check-hint" id="checkometer-hint">Checks California contractor licenses. More checks coming soon.</p>
               </div>
               <div class="product-side">
                 <p class="dim">
-                  A private photo and video library for your family. Share one album with the grandparents and another
-                  with old friends, and each keeps its own comments.
+                  Public records, turned into a plain answer in seconds. Before you hire, see whether a contractor is
+                  licensed, bonded and insured. Every check ends in one of three answers:
                 </p>
+                <!-- Its three verdicts, worded and drawn as its own pages show them. -->
+                <ul class="verdicts">
+                  <li class="verdict-pass">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="11" />
+                      <path class="cut" d="M7 12.5l3.2 3.2L17 9" />
+                    </svg>
+                    Checks out
+                  </li>
+                  <li class="verdict-caution">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2L23 21H1z" />
+                      <path class="cut" d="M12 9v5" />
+                      <circle class="cut-dot" cx="12" cy="17.5" r="1.4" />
+                    </svg>
+                    Ask before you hire
+                  </li>
+                  <li class="verdict-fail">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="11" />
+                      <path class="cut" d="M8 8l8 8M16 8l-8 8" />
+                    </svg>
+                    Do not hire on this license
+                  </li>
+                </ul>
                 <ul class="notes">
                   <li>
-                    <p class="note-name">Finally findable</p>
-                    <p class="note-text">Search in plain words, like "Christmas with grandpa", without knowing the date.</p>
+                    <p class="note-name">Straight from state records</p>
+                    <p class="note-text">Every answer links to the official record it comes from.</p>
                   </li>
                   <li>
-                    <p class="note-name">Paid, so nothing is sold</p>
-                    <p class="note-text">No ads and no data sales. Take every photo back, free, any time.</p>
+                    <p class="note-name">Free, no sign-up</p>
+                    <p class="note-text">No account, no email and no tracking cookies.</p>
                   </li>
                 </ul>
                 <div class="card-foot">
-                  <a class="arrow-link arrow-sm" href="https://www.vestanabu.com/" rel="noopener">
-                    <span>vestanabu.com</span>
+                  <a class="arrow-link arrow-sm" href="https://checkometer.com/" rel="noopener">
+                    <span>checkometer.com</span>
                   </a>
                 </div>
               </div>
@@ -350,6 +402,41 @@
                 <a class="arrow-link arrow-sm" href="https://mapstoneapps.com/" rel="noopener">
                   <span>mapstoneapps.com</span>
                 </a>
+              </div>
+            </article>
+
+            <article class="card product feature brand-vestanabu reveal">
+              <div class="product-top">
+                <img class="brand-mark" src="assets/family/marks/vestanabu.png" alt="" width="40" height="40" />
+                <span class="chip chip-accent">Family photo library</span>
+              </div>
+              <h3 class="product-name">VestaNabu</h3>
+              <!-- Set the way its own site sets it: a taped paper note, the lit
+                   window that is its mark, and the line in Cormorant italic. -->
+              <div class="paper">
+                <img src="assets/family/marks/vestanabu-window.webp" alt="" width="240" height="314" />
+                <p class="statement">Memories stay home.<br />Stories travel.</p>
+              </div>
+              <div class="product-side">
+                <p class="dim">
+                  A private photo and video library for your family. Share one album with the grandparents and another
+                  with old friends, and each keeps its own comments.
+                </p>
+                <ul class="notes">
+                  <li>
+                    <p class="note-name">Finally findable</p>
+                    <p class="note-text">Search in plain words, like "Christmas with grandpa", without knowing the date.</p>
+                  </li>
+                  <li>
+                    <p class="note-name">Paid, so nothing is sold</p>
+                    <p class="note-text">No ads and no data sales. Take every photo back, free, any time.</p>
+                  </li>
+                </ul>
+                <div class="card-foot">
+                  <a class="arrow-link arrow-sm" href="https://www.vestanabu.com/" rel="noopener">
+                    <span>vestanabu.com</span>
+                  </a>
+                </div>
               </div>
             </article>
 
@@ -552,6 +639,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=17" defer></script>
+    <script src="script.js?v=18" defer></script>
   </body>
 </html>

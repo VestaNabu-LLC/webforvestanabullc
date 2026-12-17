@@ -8,6 +8,7 @@
      monaidea     pegboard #2B4CC4               tape #D62839 #FFD23F #FFFFFF #000000, Barlow Condensed
      pawcrumbs    sun #FFC830                    honey #F59E0B, Nunito Black, its own paw print
      vestanabu    paper #FFF9F1                  terracotta #BE5944, Cormorant Garamond, its lit window
+     checkometer  navy #06152B                   dial #5B8DEF, needle #38D4FF, Source Serif 4, its verdicts
 
    VestaNabu LLC is the parent, so the page takes the warm end of that system:
    an ember canvas and a luminous terracotta lifted from the brand oxide
@@ -52,6 +53,15 @@
   font-family: "Cormorant Garamond";
   src: url("assets/family/fonts/cormorant-garamond.woff2") format("woff2");
   font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The one weight Checkometer's site loads, with its optical sizes. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/family/fonts/source-serif-4-600.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -252,6 +262,16 @@ h4 {
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+/* Read aloud, not shown: a label the placeholder already says on screen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 #main,
@@ -671,9 +691,33 @@ h4 {
   --voice-weight: 900;
 }
 
-/* One wide card, then pairs: the tools for work side by side, and the apps
-   for neighbors side by side. Each pair stretches to one height so neither
-   card looks unfinished beside the other. */
+/* Checkometer's dark theme, the one its own favicon wears. */
+.brand-checkometer {
+  --navy: #06152b;
+  --navy-2: #0c1e38;
+  --rule: #1c3355;
+  --rule-strong: #7a90b0;
+  --ink: #eaf2ff;
+  --ink-dim: #a5b4cc;
+  --dial: #5b8def;
+  --dial-strong: #8fb2ff;
+  --needle: #38d4ff;
+  --pass: #4ade80;
+  --pass-bg: #0f2e1c;
+  --caution: #fbbf24;
+  --caution-bg: #33260a;
+  --fail: #f87171;
+  --fail-bg: #3a1414;
+  --accent: var(--needle);
+  --accent-2: var(--dial);
+  /* Its band is a reading: the dial's arc, filled as far as its needle points. */
+  --band: linear-gradient(90deg, var(--dial), var(--needle) 78%, var(--rule) 78%);
+  --voice: "Source Serif 4", Georgia, serif;
+}
+
+/* A wide card leads each run of pairs: the tools for work side by side, then
+   the apps for neighbors side by side. Each pair stretches to one height so
+   neither card looks unfinished beside the other. */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -799,13 +843,16 @@ h4 {
   grid-column: 1 / -1;
 }
 
-.feature .paper {
+.feature .paper,
+.feature .check {
   grid-column: 1;
   align-self: center;
 }
 
+/* Its own size container, so what sits in it fits the column it is given. */
 .product-side {
   grid-column: 2;
+  container: side / inline-size;
 }
 
 /* VestaNabu speaks on paper, as its own site does: a note held on by a strip
@@ -862,6 +909,243 @@ h4 {
     gap: var(--s4);
     padding: var(--s6) var(--s4);
     text-align: center;
+  }
+}
+
+/* Checkometer speaks from its own home page: its navy, its dial set beside
+   the line the way its logo sits beside its name, and its search, which
+   really runs. Once the card is revealed the needle sweeps up the dial and
+   settles, as a reading does. */
+.check {
+  margin: var(--s4) 0 0;
+  padding: var(--s8);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--navy);
+  box-shadow: 0 24px 48px -30px rgba(0, 0, 0, 0.9);
+  color: var(--ink);
+}
+
+.check-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  margin-bottom: var(--s6);
+}
+
+/* Its logo's own geometry, cropped to the dial. */
+.dial {
+  flex: none;
+  width: clamp(72px, 12cqi, 132px);
+  height: auto;
+}
+
+.dial path,
+.dial line {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.dial-track {
+  stroke: var(--rule);
+}
+
+.dial-arc {
+  stroke: var(--dial);
+  stroke-dasharray: 1;
+}
+
+.dial-needle {
+  fill: var(--needle);
+  stroke: var(--needle);
+  transform-box: view-box;
+  transform-origin: 24px 34px;
+}
+
+.dial .dial-needle line {
+  stroke-width: 3;
+}
+
+.dial-needle circle {
+  stroke: none;
+}
+
+.js .reveal.is-visible .dial-arc {
+  animation: dial-fill 1100ms var(--ease) 320ms both;
+}
+
+.js .reveal.is-visible .dial-needle {
+  animation: dial-sweep 1100ms cubic-bezier(0.34, 1.36, 0.5, 1) 320ms both;
+}
+
+@keyframes dial-fill {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* From the start of the arc, 140 degrees round to where it rests. */
+@keyframes dial-sweep {
+  from {
+    transform: rotate(-140deg);
+  }
+}
+
+.check .statement {
+  margin: 0;
+  font-size: clamp(30px, 4.8cqi, 54px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  background: none;
+  color: var(--ink);
+}
+
+.check-search {
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s2);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--navy-2);
+}
+
+.check-search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--rule-strong);
+  border-radius: 12px;
+  background: var(--navy-2);
+  color: var(--ink);
+  font: inherit;
+}
+
+.check-search input::placeholder {
+  color: var(--ink-dim);
+  opacity: 1;
+}
+
+.check-search input:focus {
+  border-color: var(--needle);
+}
+
+.check-search button {
+  flex: none;
+  min-height: 50px;
+  padding: 0 var(--s6);
+  border: 0;
+  border-radius: 12px;
+  background: var(--dial);
+  color: var(--navy);
+  font: 600 16px/1 var(--font);
+  cursor: pointer;
+  transition: background 150ms var(--ease);
+}
+
+.check-search button:hover {
+  background: var(--dial-strong);
+}
+
+.check-hint {
+  margin: var(--s3) var(--s1) 0;
+  color: var(--ink-dim);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Its three verdicts, as the pills its result pages lead with. */
+.verdicts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0 0 var(--s6);
+  padding: 0;
+  list-style: none;
+}
+
+.verdicts li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 32px;
+  padding: 0 var(--s3) 0 6px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.verdicts svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.verdicts .cut {
+  fill: none;
+  stroke: var(--navy-2);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.verdicts .cut-dot {
+  fill: var(--navy-2);
+}
+
+.verdict-pass {
+  background: var(--pass-bg);
+  color: var(--pass);
+}
+
+.verdict-caution {
+  background: var(--caution-bg);
+  color: var(--caution);
+}
+
+.verdict-fail {
+  background: var(--fail-bg);
+  color: var(--fail);
+}
+
+/* Too narrow for all three in a row: one under another, from checks out
+   down to do not hire. */
+@container side (max-width: 520px) {
+  .verdicts {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Too narrow for the button beside the box: stacked, as its own site does
+   on a phone, with the navy as the only frame so the box keeps its width.
+   Narrower still, the dial stands over the line. */
+@container (max-width: 480px) {
+  .check-search {
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .check-search input {
+    padding: 0 var(--s3);
+    font-size: 16px;
+  }
+}
+
+@container (max-width: 420px) {
+  .check {
+    padding: var(--s4);
+  }
+
+  .check-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s3);
+    margin-bottom: var(--s4);
   }
 }
 
@@ -1676,6 +1960,7 @@ summary:focus-visible {
   .feature .product-top,
   .feature .product-name,
   .feature .paper,
+  .feature .check,
   .product-side {
     grid-column: 1;
   }
@@ -1686,11 +1971,13 @@ summary:focus-visible {
     row-gap: 0;
   }
 
-  .feature .paper {
+  .feature .paper,
+  .feature .check {
     margin-bottom: var(--s6);
   }
 
-  .paper .statement {
+  .paper .statement,
+  .check .statement {
     font-size: clamp(24px, 8.6cqi, 46px);
   }
 
@@ -1778,6 +2065,9 @@ summary:focus-visible {
   .product .lineup a::after,
   .js .reveal.is-visible .tape,
   .js .reveal.is-visible .trail span,
+  .js .reveal.is-visible .dial-arc,
+  .js .reveal.is-visible .dial-needle,
+  .check-search button,
   details summary::after,
   details[open] > p {
     transition: none;
