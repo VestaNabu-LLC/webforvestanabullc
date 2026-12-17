@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change,
          and the styles.css version in sms.html, privacy.html and terms.html. -->
-    <link rel="stylesheet" href="styles.css?v=18" />
+    <link rel="stylesheet" href="styles.css?v=19" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -147,9 +147,48 @@
 
           <!-- Each card is VestaNabu's frame around the brand's own voice: its
                accent, its mark, and its headline set the way its own site sets
-               it, so a visitor recognises where each link lands. -->
-          <div class="product-grid">
-            <article class="card product feature brand-checkometer reveal">
+               it, so a visitor recognises where each link lands.
+
+               VestaNabu, the company's namesake, always leads. The cards
+               marked data-turn take turns after it (script.js): a wide card
+               on its own, and a pair, sharing a value, together. -->
+          <div class="product-grid" data-turns>
+            <article class="card product feature brand-vestanabu reveal">
+              <div class="product-top">
+                <img class="brand-mark" src="assets/family/marks/vestanabu.png" alt="" width="40" height="40" />
+                <span class="chip chip-accent">Family photo library</span>
+              </div>
+              <h3 class="product-name">VestaNabu</h3>
+              <!-- Set the way its own site sets it: a taped paper note, the lit
+                   window that is its mark, and the line in Cormorant italic. -->
+              <div class="paper">
+                <img src="assets/family/marks/vestanabu-window.webp" alt="" width="240" height="314" />
+                <p class="statement">Memories stay home.<br />Stories travel.</p>
+              </div>
+              <div class="product-side">
+                <p class="dim">
+                  A private photo and video library for your family. Share one album with the grandparents and another
+                  with old friends, and each keeps its own comments.
+                </p>
+                <ul class="notes">
+                  <li>
+                    <p class="note-name">Finally findable</p>
+                    <p class="note-text">Search in plain words, like "Christmas with grandpa", without knowing the date.</p>
+                  </li>
+                  <li>
+                    <p class="note-name">Paid, so nothing is sold</p>
+                    <p class="note-text">No ads and no data sales. Take every photo back, free, any time.</p>
+                  </li>
+                </ul>
+                <div class="card-foot">
+                  <a class="arrow-link arrow-sm" href="https://www.vestanabu.com/" rel="noopener">
+                    <span>vestanabu.com</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card product feature brand-checkometer reveal" data-turn="checkometer">
               <div class="product-top">
                 <img class="brand-mark" src="assets/family/marks/checkometer.svg" alt="" width="40" height="40" />
                 <span class="chip chip-accent">Public record checks</span>
@@ -236,7 +275,7 @@
               </div>
             </article>
 
-            <article class="card product brand-monaidea reveal">
+            <article class="card product brand-monaidea reveal" data-turn="work">
               <div class="product-top">
                 <img class="brand-mark" src="assets/family/marks/monaidea.svg" alt="" width="40" height="40" />
                 <span class="chip chip-accent">For small businesses</span>
@@ -328,7 +367,7 @@
               </div>
             </article>
 
-            <article class="card product brand-mapstone reveal">
+            <article class="card product brand-mapstone reveal" data-turn="work">
               <div class="product-top">
                 <img class="brand-mark" src="assets/family/marks/mapstone.svg" alt="" width="40" height="40" />
                 <span class="chip chip-accent">On the Atlassian Marketplace</span>
@@ -405,42 +444,7 @@
               </div>
             </article>
 
-            <article class="card product feature brand-vestanabu reveal">
-              <div class="product-top">
-                <img class="brand-mark" src="assets/family/marks/vestanabu.png" alt="" width="40" height="40" />
-                <span class="chip chip-accent">Family photo library</span>
-              </div>
-              <h3 class="product-name">VestaNabu</h3>
-              <!-- Set the way its own site sets it: a taped paper note, the lit
-                   window that is its mark, and the line in Cormorant italic. -->
-              <div class="paper">
-                <img src="assets/family/marks/vestanabu-window.webp" alt="" width="240" height="314" />
-                <p class="statement">Memories stay home.<br />Stories travel.</p>
-              </div>
-              <div class="product-side">
-                <p class="dim">
-                  A private photo and video library for your family. Share one album with the grandparents and another
-                  with old friends, and each keeps its own comments.
-                </p>
-                <ul class="notes">
-                  <li>
-                    <p class="note-name">Finally findable</p>
-                    <p class="note-text">Search in plain words, like "Christmas with grandpa", without knowing the date.</p>
-                  </li>
-                  <li>
-                    <p class="note-name">Paid, so nothing is sold</p>
-                    <p class="note-text">No ads and no data sales. Take every photo back, free, any time.</p>
-                  </li>
-                </ul>
-                <div class="card-foot">
-                  <a class="arrow-link arrow-sm" href="https://www.vestanabu.com/" rel="noopener">
-                    <span>vestanabu.com</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article class="card product brand-snap2local reveal">
+            <article class="card product brand-snap2local reveal" data-turn="neighbors">
               <div class="product-top">
                 <img class="brand-mark" src="assets/family/marks/snap2local.png" alt="" width="40" height="40" />
                 <span class="chip chip-accent">Local marketplace</span>
@@ -470,7 +474,7 @@
               </div>
             </article>
 
-            <article class="card product brand-pawcrumbs reveal">
+            <article class="card product brand-pawcrumbs reveal" data-turn="neighbors">
               <div class="product-top">
                 <img class="brand-mark" src="assets/family/marks/pawcrumbs.svg" alt="" width="40" height="40" />
                 <span class="chip chip-accent">Lost pet alerts</span>
@@ -639,6 +643,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=18" defer></script>
+    <script src="script.js?v=19" defer></script>
   </body>
 </html>

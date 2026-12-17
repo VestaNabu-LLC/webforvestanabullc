@@ -715,9 +715,10 @@ h4 {
   --voice: "Source Serif 4", Georgia, serif;
 }
 
-/* A wide card leads each run of pairs: the tools for work side by side, then
-   the apps for neighbors side by side. Each pair stretches to one height so
-   neither card looks unfinished beside the other. */
+/* VestaNabu leads, wide. The rest take turns after it (script.js): another
+   wide card, the tools for work side by side, and the apps for neighbors side
+   by side. Each pair stretches to one height so neither card looks unfinished
+   beside the other. */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -853,6 +854,26 @@ h4 {
 .product-side {
   grid-column: 2;
   container: side / inline-size;
+}
+
+/* When the turns put two wide cards together, the second mirrors the first,
+   its showpiece on the right, so the pair reads as a zigzag, not a repeat.
+   Wide screens only: stacked, every card already reads the same way. */
+@media (min-width: 1025px) {
+  .feature + .feature {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .feature + .feature .paper,
+  .feature + .feature .check {
+    grid-row: 3;
+    grid-column: 2;
+  }
+
+  .feature + .feature .product-side {
+    grid-row: 3;
+    grid-column: 1;
+  }
 }
 
 /* VestaNabu speaks on paper, as its own site does: a note held on by a strip

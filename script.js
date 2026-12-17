@@ -1,3 +1,52 @@
+// The products after VestaNabu take turns. Each visit moves them round by one,
+// so every brand has its turn first, and the two cards of a pair swap sides
+// as the turns go round. A pair stays together: its cards were matched to
+// stand the same height. A first visit starts at a random turn, so first
+// impressions are shared too. Runs first, before reveals measure the page,
+// and never throws: without it the products stay in their written order.
+(function takeTurns() {
+  try {
+    const grid = document.querySelector(".product-grid[data-turns]");
+    if (!grid) return;
+
+    // A wide card on its own, or a pair together, in written order.
+    const units = new Map();
+    grid.querySelectorAll(":scope > [data-turn]").forEach((card) => {
+      const key = card.dataset.turn;
+      units.set(key, [...(units.get(key) || []), card]);
+    });
+    const groups = [...units.values()];
+    const pairs = groups.filter((cards) => cards.length === 2).length;
+    const turns = groups.length * 2 ** pairs;
+    if (turns < 2) return;
+
+    const KEY = "vn-products-turn";
+    let turn;
+    try {
+      const last = Number.parseInt(localStorage.getItem(KEY), 10);
+      turn = Number.isInteger(last) ? (last + 1) % turns : Math.floor(Math.random() * turns);
+      localStorage.setItem(KEY, String(turn));
+    } catch {
+      turn = Math.floor(Math.random() * turns);
+    }
+
+    // The low part of the turn picks who goes first; the rest says which
+    // pairs have swapped sides, one bit per pair.
+    const first = turn % groups.length;
+    let swaps = Math.floor(turn / groups.length);
+    const order = [...groups.slice(first), ...groups.slice(0, first)].map((cards) => {
+      if (cards.length !== 2) return cards;
+      const swapped = swaps % 2 === 1;
+      swaps = Math.floor(swaps / 2);
+      return swapped ? [...cards].reverse() : cards;
+    });
+
+    grid.append(...order.flat());
+  } catch {
+    // Leave the written order.
+  }
+})();
+
 // Entrance reveals and header state. Kept in its own block so a failure here
 // can never stop the contact form from working, or the reverse.
 (function motion() {
