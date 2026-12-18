@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "updated": "2026-12-17",
+  "company": {
+    "id": "vestanabullc",
+    "name": "VestaNabu LLC",
+    "url": "https://www.vestanabullc.com/",
+    "line": "The company behind these products",
+    "logo": "https://www.vestanabullc.com/assets/brand/icons/icon-512.png",
+    "color": "#B54035",
+    "ink": "#FFFFFF",
+    "privacy": "https://www.vestanabullc.com/privacy",
+    "terms": "https://www.vestanabullc.com/terms"
+  },
+  "products": [
+    {
+      "id": "checkometer",
+      "name": "Checkometer",
+      "url": "https://checkometer.com/",
+      "line": "Free contractor license, moving company and Medicare drug coverage checks",
+      "logo": "https://www.vestanabullc.com/assets/family/marks/checkometer.svg",
+      "color": "#0B3D91",
+      "ink": "#FFFFFF",
+      "privacy": "https://checkometer.com/privacy",
+      "terms": "https://checkometer.com/terms"
+    },
+    {
+      "id": "vestanabu",
+      "name": "VestaNabu",
+      "url": "https://www.vestanabu.com/",
+      "line": "Private family photo library",
+      "logo": "https://www.vestanabullc.com/assets/family/marks/vestanabu.png",
+      "color": "#BE5944",
+      "ink": "#FFFFFF",
+      "privacy": "https://www.vestanabu.com/privacy",
+      "terms": "https://www.vestanabu.com/terms"
+    },
+    {
+      "id": "monaidea",
+      "name": "Monaidea",
+      "url": "https://www.monaidea.com/",
+      "line": "Forms and logs for small trade businesses",
+      "logo": "https://www.vestanabullc.com/assets/family/marks/monaidea.svg",
+      "color": "#2B4CC4",
+      "ink": "#FFFFFF",
+      "privacy": "https://www.monaidea.com/privacy/",
+      "terms": "https://www.monaidea.com/terms/"
+    },
+    {
+      "id": "pawcrumbs",
+      "name": "PawCrumbs",
+      "url": "https://www.pawcrumbs.com/",
+      "line": "Lost pet alerts for your neighborhood",
+      "logo": "https://www.vestanabullc.com/assets/family/marks/pawcrumbs.svg",
+      "color": "#FFC830",
+      "ink": "#1F2328",
+      "privacy": "https://www.pawcrumbs.com/privacy",
+      "terms": "https://www.pawcrumbs.com/terms"
+    },
+    {
+      "id": "snap2local",
+      "name": "snap2local",
+      "url": "https://snap2local.com/",
+      "line": "Free local marketplace",
+      "logo": "https://www.vestanabullc.com/assets/family/marks/snap2local.png",
+      "color": "#25CBB7",
+      "ink": "#0A1514",
+      "privacy": "https://snap2local.com/en/legal/privacy",
+      "terms": "https://snap2local.com/en/legal/terms"
+    },
+    {
+      "id": "mapstone",
+      "name": "Mapstone Apps",
+      "url": "https://mapstoneapps.com/",
+      "line": "Apps for Jira and Confluence",
+      "logo": "https://www.vestanabullc.com/assets/family/marks/mapstone.svg",
+      "color": "#6366F1",
+      "ink": "#FFFFFF",
+      "privacy": "https://mapstoneapps.com/privacy/",
+      "terms": "https://mapstoneapps.com/terms/"
+    }
+  ]
+}
