@@ -1774,6 +1774,49 @@ details[open] > p {
   font-weight: 600;
 }
 
+/* Every product in the family by name, each with its one line, on every
+   page, so each site is found through the others. Text only: nothing in it
+   loads or moves. */
+.footer-family {
+  padding-block: var(--s8);
+  border-top: 1px solid var(--line);
+}
+
+.footer-family-title {
+  margin: 0 0 var(--s4);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.footer-family-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4) var(--s8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-family-list a {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+  transition: border-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.footer-family-list a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.footer-family-list span {
+  display: block;
+  margin-top: var(--s1);
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
 .footer-base {
   display: flex;
   flex-wrap: wrap;
@@ -2098,6 +2141,10 @@ summary:focus-visible {
     flex-direction: column;
     align-items: stretch;
   }
+
+  .footer-family-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 480px) {
@@ -2118,6 +2165,10 @@ summary:focus-visible {
   .lineup-sub {
     margin-left: calc(var(--s3) + 16px);
     padding-left: var(--s3);
+  }
+
+  .footer-family-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

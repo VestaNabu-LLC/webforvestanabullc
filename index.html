@@ -24,11 +24,30 @@
     <link rel="alternate icon" href="assets/brand/icons/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="assets/brand/icons/apple-touch-icon.png" />
     <link rel="manifest" href="assets/brand/icons/site.webmanifest" />
+    <!-- The company, with each of its products as a sub-organization. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://www.vestanabullc.com/#org",
+        "name": "VestaNabu LLC",
+        "url": "https://www.vestanabullc.com/",
+        "logo": "https://www.vestanabullc.com/assets/brand/icons/icon-512.png",
+        "subOrganization": [
+          { "@type": "Organization", "name": "Checkometer", "url": "https://checkometer.com/", "description": "Free contractor license, moving company and Medicare drug coverage checks" },
+          { "@type": "Organization", "name": "VestaNabu", "url": "https://www.vestanabu.com/", "description": "Private family photo library" },
+          { "@type": "Organization", "name": "Monaidea", "url": "https://www.monaidea.com/", "description": "Forms and logs for small trade businesses" },
+          { "@type": "Organization", "name": "PawCrumbs", "url": "https://www.pawcrumbs.com/", "description": "Lost pet alerts for your neighborhood" },
+          { "@type": "Organization", "name": "snap2local", "url": "https://snap2local.com/", "description": "Free local marketplace" },
+          { "@type": "Organization", "name": "Mapstone Apps", "url": "https://mapstoneapps.com/", "description": "Apps for Jira and Confluence" }
+        ]
+      }
+    </script>
     <link rel="preload" as="font" type="font/woff2" href="assets/brand/fonts/InstrumentSans-Variable.woff2" crossorigin />
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change,
          and the styles.css version in sms.html, privacy.html and terms.html. -->
-    <link rel="stylesheet" href="styles.css?v=20" />
+    <link rel="stylesheet" href="styles.css?v=21" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -641,6 +660,19 @@
           <p class="dim">202 N Cedar Ave, Ste 1<br />Owatonna, MN 55060</p>
         </div>
       </div>
+      <!-- Every VestaNabu LLC product, on every page. Plain, followed links:
+           these are our own sites, not ads. -->
+      <nav class="vn-shell footer-family" aria-labelledby="footer-family-title">
+        <h2 class="footer-family-title" id="footer-family-title">More from VestaNabu LLC</h2>
+        <ul class="footer-family-list">
+          <li><a href="https://checkometer.com/">Checkometer</a> <span>Free contractor license, moving company and Medicare drug coverage checks</span></li>
+          <li><a href="https://www.vestanabu.com/">VestaNabu</a> <span>Private family photo library</span></li>
+          <li><a href="https://www.monaidea.com/">Monaidea</a> <span>Forms and logs for small trade businesses</span></li>
+          <li><a href="https://www.pawcrumbs.com/">PawCrumbs</a> <span>Lost pet alerts for your neighborhood</span></li>
+          <li><a href="https://snap2local.com/">snap2local</a> <span>Free local marketplace</span></li>
+          <li><a href="https://mapstoneapps.com/">Mapstone Apps</a> <span>Apps for Jira and Confluence</span></li>
+        </ul>
+      </nav>
       <div class="vn-shell footer-base">
         <p>&copy; 2026 VestaNabu LLC. All rights reserved.</p>
         <nav class="footer-links" aria-label="Legal">
@@ -652,6 +684,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=20" defer></script>
+    <script src="script.js?v=21" defer></script>
   </body>
 </html>
