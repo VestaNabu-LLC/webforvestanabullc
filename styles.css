@@ -8,7 +8,7 @@
      monaidea     pegboard #2B4CC4               tape #D62839 #FFD23F #FFFFFF #000000, Barlow Condensed
      pawcrumbs    sun #FFC830                    honey #F59E0B, Nunito Black, its own paw print
      vestanabu    paper #FFF9F1                  terracotta #BE5944, Cormorant Garamond, its lit window
-     checkometer  navy #06152B                   dial #5B8DEF, needle #38D4FF, Source Serif 4, its verdicts
+     checkometer  navy #06152B                   dial #5B8DEF, needle #38D4FF, Source Serif 4, its verdicts, its three checks
 
    VestaNabu LLC is the parent, so the page takes the warm end of that system:
    an ember canvas and a luminous terracotta lifted from the brand oxide
@@ -708,6 +708,11 @@ h4 {
   --caution-bg: #33260a;
   --fail: #f87171;
   --fail-bg: #3a1414;
+  /* Each check's own colour. Contractors take the dial's blue, as its dark
+     theme does: its light-theme blue, #0B3D91, all but vanishes on navy. */
+  --contractors: var(--dial);
+  --coverage: #6d3fc0;
+  --movers: #9d2e6b;
   --accent: var(--needle);
   --accent-2: var(--dial);
   /* Its band is a reading: the dial's arc, filled as far as its needle points. */
@@ -1076,6 +1081,50 @@ h4 {
   line-height: 1.45;
 }
 
+/* Its three checks, as the cards on its home page: a question in its serif
+   under a stripe of that check's colour. */
+.check-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: var(--s6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-contractors {
+  --tool: var(--contractors);
+}
+
+.tool-coverage {
+  --tool: var(--coverage);
+}
+
+.tool-movers {
+  --tool: var(--movers);
+}
+
+.check-tools a {
+  display: block;
+  height: 100%;
+  padding: var(--s3) var(--s4) var(--s4);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--tool);
+  border-radius: 12px;
+  background: var(--navy-2);
+  color: var(--ink);
+  font: 600 16px/1.3 var(--voice);
+  text-decoration: none;
+  transition:
+    border-color 150ms var(--ease),
+    background 150ms var(--ease);
+}
+
+.check-tools a:hover {
+  border-color: var(--tool);
+  background: color-mix(in srgb, var(--tool) 16%, var(--navy-2));
+}
+
 /* Its three verdicts, as the pills its result pages lead with. */
 .verdicts {
   display: flex;
@@ -1141,8 +1190,9 @@ h4 {
 }
 
 /* Too narrow for the button beside the box: stacked, as its own site does
-   on a phone, with the navy as the only frame so the box keeps its width.
-   Narrower still, the dial stands over the line. */
+   on a phone, with the navy as the only frame so the box keeps its width,
+   and its three checks one to a row. Narrower still, the dial stands over
+   the line. */
 @container (max-width: 480px) {
   .check-search {
     flex-direction: column;
@@ -1154,6 +1204,11 @@ h4 {
   .check-search input {
     padding: 0 var(--s3);
     font-size: 16px;
+  }
+
+  .check-tools {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--s4);
   }
 }
 
@@ -2089,6 +2144,7 @@ summary:focus-visible {
   .js .reveal.is-visible .dial-arc,
   .js .reveal.is-visible .dial-needle,
   .check-search button,
+  .check-tools a,
   details summary::after,
   details[open] > p {
     transition: none;

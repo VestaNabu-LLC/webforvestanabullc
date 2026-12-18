@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="assets/brand/tokens/brand.css" />
     <!-- Bump this AND the script.js version together on every CSS or JS change,
          and the styles.css version in sms.html, privacy.html and terms.html. -->
-    <link rel="stylesheet" href="styles.css?v=19" />
+    <link rel="stylesheet" href="styles.css?v=20" />
     <script>
       /* Set before first paint so reveal start-states never flash.
          Without JS the class is absent and all content stays visible. */
@@ -195,8 +195,9 @@
               </div>
               <h3 class="product-name">Checkometer</h3>
               <!-- Set the way its own home page sets it: on its navy, its dial
-                   beside the line in Source Serif, over its search. The search
-                   is the real one, so a visitor can run a check from here. -->
+                   beside the line in Source Serif, over its search and its
+                   three checks. The search is the real one, so a visitor can
+                   run a check from here. -->
               <div class="check">
                 <div class="check-head">
                   <svg class="dial" viewBox="0 0 48 48" width="48" height="30" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -209,8 +210,8 @@
                   </svg>
                   <p class="statement">Check before<br />you trust.</p>
                 </div>
-                <form class="check-search" action="https://checkometer.com/contractors/california/search" method="get" role="search">
-                  <label class="visually-hidden" for="checkometer-q">Contractor name or license number</label>
+                <form class="check-search" action="https://checkometer.com/search" method="get" role="search">
+                  <label class="visually-hidden" for="checkometer-q">Business name, license number, USDOT or MC number</label>
                   <input
                     id="checkometer-q"
                     name="q"
@@ -225,12 +226,20 @@
                   />
                   <button type="submit">Check now</button>
                 </form>
-                <p class="check-hint" id="checkometer-hint">Checks California contractor licenses. More checks coming soon.</p>
+                <p class="check-hint" id="checkometer-hint">Searches contractor licenses and interstate movers by name, license or USDOT number.</p>
+                <!-- Its three checks, as the cards on its home page: each asks
+                     its own question, under a stripe of its own colour. -->
+                <ul class="check-tools">
+                  <li class="tool-contractors"><a href="https://checkometer.com/contractors" rel="noopener">Is your contractor licensed?</a></li>
+                  <li class="tool-coverage"><a href="https://checkometer.com/coverage" rel="noopener">Is your medication covered?</a></li>
+                  <li class="tool-movers"><a href="https://checkometer.com/movers" rel="noopener">Is your mover legit?</a></li>
+                </ul>
               </div>
               <div class="product-side">
                 <p class="dim">
-                  Public records, turned into a plain answer in seconds. Before you hire, see whether a contractor is
-                  licensed, bonded and insured. Every check ends in one of three answers:
+                  Public records, turned into a plain answer in seconds. Before you hire a contractor, book a mover or
+                  count on a Medicare plan, see what the official record says. For a contractor, the answer is one of
+                  three:
                 </p>
                 <!-- Its three verdicts, worded and drawn as its own pages show them. -->
                 <ul class="verdicts">
@@ -259,8 +268,8 @@
                 </ul>
                 <ul class="notes">
                   <li>
-                    <p class="note-name">Straight from state records</p>
-                    <p class="note-text">Every answer links to the official record it comes from.</p>
+                    <p class="note-name">Straight from official records</p>
+                    <p class="note-text">License boards, the FMCSA and Medicare. Every answer links to its record.</p>
                   </li>
                   <li>
                     <p class="note-name">Free, no sign-up</p>
@@ -643,6 +652,6 @@
     </footer>
 
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    <script src="script.js?v=19" defer></script>
+    <script src="script.js?v=20" defer></script>
   </body>
 </html>
